@@ -12,6 +12,7 @@ class Config:
     domains: List[str] = field(default_factory=lambda: ['polynesie'])
     date_start: str = '20180501'
     date_end: str = '20180531'
+    vconf: str = '3dvarfr'
     run_hours: List[int] = field(default_factory=lambda: [0, 6, 12, 18])
     terms: List[str] = field(default_factory=lambda: [f'{i:02d}' for i in range(48)])
     n_workers: Optional[int] = None
@@ -28,18 +29,20 @@ class Config:
                 for term in self.terms:
                     for model in self.models:
                         for domain in self.domains:
-                            files.append([model, domain, date_hour, term])
+                            files.append([model, domain, date_hour, term, self.vconf])
             current += timedelta(days=1)
         return files
 
 
 def user_list_of_files():
     config = Config(
-        models=['arome', 'surfex'],
-        domains=['polynesie'],
-        date_start='20180505',
-        date_end='20180505',
-        run_hours=[18],
-        terms=['00', '01', '02'],
+        models=['arome'],
+        domains=['indienxl1km3'],
+        date_start='20250501',
+        date_end='20250501',
+        run_hours=[00],
+        vconf=['indien'],
+        terms=['00','01','02','03','04','05','06','07','08','09','10','11','12'],
+        #terms=['00'],
     )
     return config.generate_file_list()

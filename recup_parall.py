@@ -10,7 +10,7 @@ from convert_AROMEOM_vortex import get_one_file_OM
 
 
 def build_filename(desc):
-    model, domain, date_str, term = desc
+    model, domain, date_str, term, vconf = desc
     return f'{model}.{domain}.{date_str}.{term}'
 
 
@@ -28,7 +28,7 @@ def convertFA_all(desc):
         name_out = build_filename(desc)
         model = desc[0]
         if 'arome' in model:
-            fa2grib(fa_file=f'{name_out}.fa', grib_file=name_out)
+            fa2grib(fa_file=f'{name_out}.fa', grib_file=name_out, Lzoom=[50, -23 , 60, -15])
             return f'{name_out} OK'
         else:
             return f'{name_out}: surfex conversion not implemented'

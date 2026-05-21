@@ -9,7 +9,7 @@ from datetime import datetime
 epygram.init_env()
 
 
-def get_one_file_OM(model, domain, dateSTR, term):
+def get_one_file_OM(model, domain, dateSTR, term, vconf):
     name_out = model + '.' + domain + '.' + dateSTR + '.' + str(term)
     date = datetime(int(dateSTR[0:4]), int(dateSTR[4:6]),
                     int(dateSTR[6:8]), int(dateSTR[8:10]))
@@ -18,15 +18,14 @@ def get_one_file_OM(model, domain, dateSTR, term):
           'block': 'forecast',
           'date': date,
           'term': term,
-          'geometry': domain + 'sp',
-          'format': 'fa',
+          'geometry': domain,
           'local': name_out + '.fa',
           'cutoff': 'prod',
           'vapp': 'arome',
-          'vconf': domain,
           'model': model,
-          'namespace': 'vortex.multi.fr',
+          'vconf': vconf,
           }
+    print(fp)
     fcref = toolbox.input(**fp)[0]
     fcref.get()
     return name_out
@@ -45,7 +44,10 @@ if __name__ == "__main__":
                         help="Date of the run YYYYMMDDHH")
     parser.add_argument('term', type=str,
                         help="Forecast term (integer)")
+    parser.add_argument('term', type=str,
+                        help="vconf (2e dossier apres vortex dans le tree sur hendrix ")
+
     args = parser.parse_args()
 
-    name_out = get_one_file_OM(args.model, args.domain, args.dateSTR, args.term)
+    name_out = get_one_file_OM(args.model, args.domain, args.dateSTR, args.term, args.vconf)
     fa2grib(fa_file=name_out + '.fa', grib_file=name_out)
