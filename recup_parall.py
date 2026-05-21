@@ -5,7 +5,7 @@ import os
 import argparse
 from multiprocessing import Pool
 
-from namelist_vortex import user_list_of_files
+from namelist_vortex import get_config, user_list_of_files
 from convert_AROMEOM_vortex import get_one_file_OM
 
 
@@ -27,11 +27,17 @@ def convertFA_all(desc):
         from convert_arome_V2 import fa2grib
         name_out = build_filename(desc)
         model = desc[0]
+        config = get_config()
         if 'arome' in model:
-            fa2grib(fa_file=f'{name_out}.fa', grib_file=name_out, Lzoom=[50, -23 , 60, -15])
+            zoom = config.zoom if config.zoom is not None else 0
+            fa2grib(fa_file=f'{name_out}.fa', grib_file=name_out, Lzoom=zoom)
+            return f'{name_out} OK'
+        elif 'surfex' in model:
+            from convert_surface_48t1 import fa2lfi
+            fa2lfi(fa_file=f'{name_out}.fa', lfi_file=f'{name_out}.lfi')
             return f'{name_out} OK'
         else:
-            return f'{name_out}: surfex conversion not implemented'
+            return f'{name_out}: unknown model'
     except Exception as e:
         print(f'  FAIL [{desc}]: {e}')
         return None

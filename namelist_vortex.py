@@ -16,6 +16,7 @@ class Config:
     run_hours: List[int] = field(default_factory=lambda: [0, 6, 12, 18])
     terms: List[str] = field(default_factory=lambda: [f'{i:02d}' for i in range(48)])
     n_workers: Optional[int] = None
+    zoom: Optional[List[float]] = None
 
     def generate_file_list(self) -> List[List[str]]:
         files = []
@@ -34,8 +35,19 @@ class Config:
         return files
 
 
+_current_config: Optional[Config] = None
+
+
+def get_config() -> Config:
+    global _current_config
+    if _current_config is None:
+        _current_config = Config()
+    return _current_config
+
+
 def user_list_of_files():
-    config = Config(
+    global _current_config
+    _current_config = Config(
         models=['arome'],
         domains=['indienxl1km3'],
         date_start='20250501',
@@ -43,6 +55,6 @@ def user_list_of_files():
         run_hours=[00],
         vconf=['indien'],
         terms=['00','01','02','03','04','05','06','07','08','09','10','11','12'],
-        #terms=['00'],
+        zoom=[50, -23, 60, -15],
     )
-    return config.generate_file_list()
+    return _current_config.generate_file_list()
