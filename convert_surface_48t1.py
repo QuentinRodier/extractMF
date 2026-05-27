@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 
-import matplotlib as mpl
-mpl.use('Agg')
 import epygram
 import numpy as np
 epygram.init_env()
