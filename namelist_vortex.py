@@ -12,6 +12,7 @@ class Config:
     domains: List[str] = field(default_factory=lambda: ['polynesie'])
     date_start: str = '20180501'
     date_end: str = '20180531'
+    dates: Optional[List[str]] = None
     vconf: str = '3dvarfr'
     run_hours: List[int] = field(default_factory=lambda: [0, 6, 12, 18])
     terms: List[str] = field(default_factory=lambda: [f'{i:02d}' for i in range(48)])
@@ -20,18 +21,23 @@ class Config:
 
     def generate_file_list(self) -> List[List[str]]:
         files = []
-        start = datetime.strptime(self.date_start, '%Y%m%d')
-        end = datetime.strptime(self.date_end, '%Y%m%d')
-        current = start
-        while current <= end:
-            date_str = current.strftime('%Y%m%d')
+        if self.dates:
+            date_strs = self.dates
+        else:
+            start = datetime.strptime(self.date_start, '%Y%m%d')
+            end = datetime.strptime(self.date_end, '%Y%m%d')
+            current = start
+            date_strs = []
+            while current <= end:
+                date_strs.append(current.strftime('%Y%m%d'))
+                current += timedelta(days=1)
+        for date_str in date_strs:
             for run_hour in self.run_hours:
                 date_hour = f'{date_str}{run_hour:02d}'
                 for term in self.terms:
                     for model in self.models:
                         for domain in self.domains:
                             files.append([model, domain, date_hour, term, self.vconf])
-            current += timedelta(days=1)
         return files
 
 
