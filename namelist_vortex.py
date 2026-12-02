@@ -14,7 +14,7 @@ class Config:
     date_end: str = '20180531'
     dates: Optional[List[str]] = None
     vconf: str = '3dvarfr'
-    run_hours: List[int] = field(default_factory=lambda: [0, 6, 12, 18])
+    run_hours: List[str] = field(default_factory=lambda: [f'{i:02d}' for i in range(24)])
     terms: List[str] = field(default_factory=lambda: [f'{i:02d}' for i in range(48)])
     n_workers: Optional[int] = None
     zoom: Optional[List[float]] = None
@@ -33,7 +33,7 @@ class Config:
                 current += timedelta(days=1)
         for date_str in date_strs:
             for run_hour in self.run_hours:
-                date_hour = f'{date_str}{run_hour:02d}'
+                date_hour = f'{date_str}{run_hour}'
                 for term in self.terms:
                     for model in self.models:
                         for domain in self.domains:
@@ -55,12 +55,15 @@ def user_list_of_files():
     global _current_config
     _current_config = Config(
         models=['arome'],
-        domains=['indienxl1km3'],
-        date_start='20250501',
-        date_end='20250501',
-        run_hours=[00],
-        vconf=['indien'],
-        terms=['00','01','02','03','04','05','06','07','08','09','10','11','12'],
-        zoom=[50, -23, 60, -15],
+        domains=['franmgsp'],
+        dates=['20250625'],
+        #date_start='20250625',
+        #date_end='20250625',
+        #run_hours=[f"{i:02d}" for i in range(24)],
+        run_hours=['23'],
+        vconf=['3dvarfr'],
+        #terms=[f"{i:02d}" for i in range(21)],
+        terms=["00"],
+        zoom=[-8.5, 42.5, 2, 51],
     )
     return _current_config.generate_file_list()

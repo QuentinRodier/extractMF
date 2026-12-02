@@ -14,19 +14,25 @@ def get_one_file_OM(model, domain, dateSTR, term, vconf):
     date = datetime(int(dateSTR[0:4]), int(dateSTR[4:6]),
                     int(dateSTR[6:8]), int(dateSTR[8:10]))
     fp = {'experiment': 'oper',
-          'kind': 'historic',
-          'block': 'forecast',
+          #'kind': 'historic',  # for forecast
+          #'block': 'forecast', # for forecast
+          #'cutoff': 'prod',    # for forecast
+          'cutoff': 'assim',
+          'filling': 'atm',  # no filling for forecast ; atm for analysis-atm; surf for analysis-surfex
+          'kind': 'analysis',
+          #'block': 'surfan',     
+          'block': 'minim',    # for atmosphere 
           'date': date,
           'term': term,
           'geometry': domain,
           'local': name_out + '.fa',
-          'cutoff': 'prod',
           'vapp': 'arome',
           'model': model,
           'vconf': vconf,
           }
     print(fp)
     fcref = toolbox.input(**fp)[0]
+    print(fcref)
     fcref.get()
     return name_out
 
