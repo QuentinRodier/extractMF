@@ -1,10 +1,10 @@
 #!/bin/sh
 #SBATCH -J extraction_AROMEOM
 #SBATCH -N 1
-#SBATCH -n 10
+#SBATCH -n 24
 #SBATCH -o vortex_%j.out
 #SBATCH -e vortex_%j.out
-#SBATCH -t 00:45:00
+#SBATCH -t 06:00:00
 
 # Usage:
 #   sbatch -p transfert run_vortex.sh get_fa_all      # Fetch files via VORTEX
